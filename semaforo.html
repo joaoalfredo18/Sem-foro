@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Semáforo</title>
+<style>
+  #semaforo {
+    width: 60px;
+    height: 180px;
+    background: black;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 10px;
+    border-radius: 12px;
+    margin: 20px;
+  }
+  .luz {
+    width: 40px;
+    height: 40px;
+    background: #333;     /* “apagada” */
+    border-radius: 50%;
+  }
+</style>
+</head>
+<body>
+
+<div id="semaforo">
+  <div id="vermelho" class="luz"></div>
+  <div id="amarelo"  class="luz"></div>
+  <div id="verde"    class="luz"></div>
+</div>
+
+<script>
+  // Tradução de nomes PT-BR -> cores CSS válidas
+  const corCSS = { vermelho: 'red', amarelo: 'yellow', verde: 'green' };
+
+  function acenderLuz(idLuz) {
+    document.querySelectorAll('.luz').forEach(l => l.style.backgroundColor = '#333');
+    const el = document.getElementById(idLuz);
+    el.style.backgroundColor = corCSS[idLuz];
+  }
+
+  // Sequência e tempos (em ms): vermelho 3s, verde 3s, amarelo 1s
+  const sequencia = [
+    { id: 'vermelho', dur: 3000 },
+    { id: 'verde',    dur: 3000 },
+    { id: 'amarelo',  dur: 1000 },
+  ];
+
+  let idx = 0;
+  let timer = null;
+
+  function passo() {
+    const { id, dur } = sequencia[idx];
+    acenderLuz(id);
+    idx = (idx + 1) % sequencia.length;
+    timer = setTimeout(passo, dur); // chama o próximo passo após o tempo da fase atual
+  }
+
+  function iniciarSemaforo() {
+    if (timer) clearTimeout(timer);
+    idx = 0;
+    passo();
+  }
+
+  iniciarSemaforo();
+</script>
+</body>
+</html>
